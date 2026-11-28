@@ -39,6 +39,7 @@ st.markdown("""
     --coral:#F0714D;
     --muted:#5E716D;
     --line:#DCE6E3;
+    --edge:#B8C9C5;
 }
 
 html, body, [class*="css"], .stApp{ font-family:'Poppins',sans-serif; color:var(--ink); }
@@ -52,16 +53,20 @@ html, body, [class*="css"], .stApp{ font-family:'Poppins',sans-serif; color:var(
 /* ---------- NAVBAR (radio styled as top menu) ---------- */
 .brand{ font-size:26px; font-weight:800; color:var(--teal); padding-top:6px; }
 .brand span{ color:var(--coral); }
-div[role="radiogroup"]{ gap:6px; justify-content:flex-end; }
+div[role="radiogroup"]{ gap:8px; justify-content:flex-end; }
 div[role="radiogroup"] > label{
-    background:transparent; padding:8px 18px; border-radius:999px;
-    border:1px solid transparent; cursor:pointer; transition:.2s;
+    background:#fff; padding:9px 20px; border-radius:999px;
+    border:1.5px solid var(--edge); cursor:pointer; transition:.2s;
 }
-div[role="radiogroup"] > label:hover{ background:var(--mint); }
+div[role="radiogroup"] > label:hover{ background:var(--mint); border-color:var(--teal); }
 div[role="radiogroup"] > label > div:first-child{ display:none; }
-div[role="radiogroup"] > label p{ font-weight:500; font-size:15px; margin:0; }
-div[role="radiogroup"] > label:has(input:checked){ background:var(--teal); }
-div[role="radiogroup"] > label:has(input:checked) p{ color:#fff; font-weight:600; }
+div[role="radiogroup"] > label p{
+    font-weight:600; font-size:15px; margin:0; color:var(--ink) !important;
+}
+div[role="radiogroup"] > label:has(input:checked){
+    background:var(--teal); border-color:var(--teal);
+}
+div[role="radiogroup"] > label:has(input:checked) p{ color:#fff !important; font-weight:700; }
 
 /* ---------- HERO ---------- */
 .hero{
@@ -69,14 +74,14 @@ div[role="radiogroup"] > label:has(input:checked) p{ color:#fff; font-weight:600
     border-radius:28px; padding:70px 60px; color:#fff; margin-top:14px;
 }
 .hero h1{ font-size:52px; font-weight:800; line-height:1.15; margin:0 0 16px 0; color:#fff; }
-.hero p{ font-size:18px; max-width:560px; opacity:.92; line-height:1.7; }
+.hero p{ font-size:18px; max-width:560px; opacity:.92; line-height:1.7; color:#fff; }
 .hero-badge{
     display:inline-block; background:rgba(255,255,255,.16); padding:6px 16px;
-    border-radius:999px; font-size:13px; margin-bottom:18px;
+    border-radius:999px; font-size:13px; margin-bottom:18px; color:#fff;
 }
 
 /* ---------- SECTIONS & CARDS ---------- */
-.section-title{ font-size:34px; font-weight:700; text-align:center; margin:60px 0 6px; }
+.section-title{ font-size:34px; font-weight:700; text-align:center; margin:60px 0 6px; color:var(--ink); }
 .section-sub{ text-align:center; color:var(--muted); margin-bottom:34px; }
 .card{
     background:#fff; border:1px solid var(--line); border-radius:20px;
@@ -87,7 +92,7 @@ div[role="radiogroup"] > label:has(input:checked) p{ color:#fff; font-weight:600
     width:52px; height:52px; border-radius:14px; background:var(--mint);
     display:flex; align-items:center; justify-content:center; font-size:26px; margin-bottom:14px;
 }
-.card h4{ margin:0 0 8px; font-size:18px; font-weight:600; }
+.card h4{ margin:0 0 8px; font-size:18px; font-weight:600; color:var(--ink); }
 .card p{ color:var(--muted); font-size:14.5px; line-height:1.65; margin:0; }
 
 .stat{ background:#fff; border:1px solid var(--line); border-radius:20px; padding:26px; text-align:center; }
@@ -96,16 +101,43 @@ div[role="radiogroup"] > label:has(input:checked) p{ color:#fff; font-weight:600
 
 /* ---------- PAGE HEADER ---------- */
 .page-head{ padding:46px 0 10px; }
-.page-head h2{ font-size:38px; font-weight:800; margin:0; }
+.page-head h2{ font-size:38px; font-weight:800; margin:0; color:var(--ink); }
 .page-head p{ color:var(--muted); font-size:16px; margin-top:6px; }
 
 /* ---------- PREDICT FORM PANEL ---------- */
 div[data-testid="stVerticalBlockBorderWrapper"]:has(.panel-marker){
     background:#fff; border:1px solid var(--line); border-radius:22px; padding:12px 18px;
 }
-.stSelectbox label p{ font-weight:600; font-size:14px; }
-div[data-baseweb="select"] > div{ border-radius:12px; border-color:var(--line); }
 
+/* ---------- DROPDOWNS (closed state) ---------- */
+.stSelectbox label p{ font-weight:600; font-size:14.5px; color:var(--ink) !important; }
+div[data-baseweb="select"] > div{
+    background:#fff !important; border:1.5px solid var(--edge) !important;
+    border-radius:12px; min-height:48px;
+}
+div[data-baseweb="select"] > div:hover{ border-color:var(--teal) !important; }
+div[data-baseweb="select"] > div:focus-within{
+    border-color:var(--teal) !important; box-shadow:0 0 0 3px rgba(15,118,110,.18);
+}
+div[data-baseweb="select"] *{ color:var(--ink) !important; font-size:15px; }
+div[data-baseweb="select"] svg{ fill:var(--teal) !important; }
+
+/* ---------- DROPDOWNS (open list) ---------- */
+div[data-baseweb="popover"] ul,
+div[data-baseweb="popover"] [data-baseweb="menu"]{
+    background:#fff !important; border:1px solid var(--edge); border-radius:12px;
+}
+div[data-baseweb="popover"] li{
+    background:#fff !important; color:var(--ink) !important;
+    font-size:15px; padding:10px 14px;
+}
+div[data-baseweb="popover"] li *{ color:inherit !important; }
+div[data-baseweb="popover"] li:hover{ background:var(--mint) !important; }
+div[data-baseweb="popover"] li[aria-selected="true"]{
+    background:var(--teal) !important; color:#fff !important; font-weight:600;
+}
+
+/* ---------- BUTTONS ---------- */
 .stButton > button, .stFormSubmitButton > button{
     background:var(--teal); color:#fff; border:none; border-radius:14px;
     padding:14px 22px; font-weight:600; font-size:16px; width:100%; transition:.2s;
@@ -129,8 +161,14 @@ div[data-baseweb="select"] > div{ border-radius:12px; border-color:var(--line); 
        border-radius:18px; padding:22px; margin-bottom:14px; }
 .step .n{ min-width:44px; height:44px; border-radius:50%; background:var(--teal);
           color:#fff; display:flex; align-items:center; justify-content:center; font-weight:700; }
-.step h4{ margin:0 0 4px; font-size:17px; }
+.step h4{ margin:0 0 4px; font-size:17px; color:var(--ink); }
 .step p{ margin:0; color:var(--muted); font-size:14.5px; }
+
+/* ---------- OTHER TEXT ---------- */
+.stApp h4{ color:var(--ink); }
+[data-testid="stExpander"]{ background:#fff; border:1px solid var(--line); border-radius:14px; }
+[data-testid="stExpander"] summary p{ color:var(--ink) !important; font-weight:600; }
+[data-testid="stExpander"] [data-testid="stMarkdownContainer"] p{ color:var(--muted); }
 
 /* ---------- FOOTER ---------- */
 .footer{
