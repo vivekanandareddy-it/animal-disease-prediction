@@ -303,7 +303,7 @@ def predict():
 
                 st.markdown(f"""
                 <div class='result'>
-                    <small>Most likely condition</small>
+                    <small> Critical Health Condition</small>
                     <h2>{pred}</h2>
                 </div>
                 <div class='warn'>⚠️ This is a screening aid, not a diagnosis.
